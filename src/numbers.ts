@@ -27,20 +27,22 @@ export type ToNumber<T extends CoercibleToString> = `${T}` extends `${infer U ex
 
 export type ToBigInt<T extends CoercibleToString> = `${T}` extends `${infer U extends bigint}` ? U : never;
 
-const byteSizePattern = /^(?<size>\d+(?:\.\d+)?)\s*(?<unit>\w*)$/i;
+const byteSizePattern = /^(?<whole>\d+)(?:\.(?<fraction>\d+))?\s*(?<unit>\w*)$/i;
 const units = ['', 'K', 'M', 'G', 'T', 'P', 'E'];
 
 /**
- * Parse a string containing some number of bytes, e.g. `1 GiB` or `99.4kb`
+ * Parse a string containing some number of bytes, e.g. `1 GiB` or `99.4kb`.
+ * Units are powers of 1024, and a fraction of a byte is rounded down.
  */
 export function parseBytes(input: string): bigint | null {
 	const match = byteSizePattern.exec(input.trim());
 	if (!match) return null;
-	const size = BigInt(match.groups!.size);
-	let unit = match.groups!.unit.toUpperCase();
+	const { whole, fraction = '', unit: rawUnit } = match.groups!;
+	let unit = rawUnit.toUpperCase();
 	if (unit.at(-1) == 'B') unit = unit.slice(0, -1);
 	if (unit.at(-1) == 'I') unit = unit.slice(0, -1);
-	const unitIndex = BigInt(units.indexOf(unit));
-	if (unitIndex === -1n) return null;
-	return size * 1024n ** unitIndex;
+	const unitIndex = units.indexOf(unit);
+	if (unitIndex === -1) return null;
+	const multiplier = 1024n ** BigInt(unitIndex);
+	return (BigInt(whole + fraction) * multiplier) / 10n ** BigInt(fraction.length);
 }
