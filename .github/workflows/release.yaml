@@ -23,10 +23,10 @@ jobs:
             url: ${{ steps.deploy.outputs.page_url }}
         steps:
             - name: Checkout
-              uses: actions/checkout@v5
+              uses: actions/checkout@v7
 
             - name: Set up Node.js
-              uses: actions/setup-node@v6
+              uses: actions/setup-node@v7
               with:
                   node-version: latest
 
@@ -37,13 +37,13 @@ jobs:
               run: npx typedoc
 
             - name: Upload artifact
-              uses: actions/upload-pages-artifact@v3
+              uses: actions/upload-pages-artifact@v5
               with:
                   path: ./docs
 
             - name: Deploy
               id: deploy
-              uses: actions/deploy-pages@v4
+              uses: actions/deploy-pages@v5
 
     release:
         runs-on: ubuntu-latest
@@ -52,10 +52,10 @@ jobs:
             id-token: write
         steps:
             - name: Checkout
-              uses: actions/checkout@v5
+              uses: actions/checkout@v7
 
             - name: Setup npm authentication
-              uses: actions/setup-node@v6
+              uses: actions/setup-node@v7
               with:
                   node-version: latest
                   registry-url: https://registry.npmjs.org/
