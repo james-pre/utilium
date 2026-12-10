@@ -28,6 +28,10 @@ export function randomInt(min = 0, max = 1): number {
 	return Math.round(Math.random() * (max - min) + min);
 }
 
+export function randomUint64(): bigint {
+	return crypto.getRandomValues(new BigUint64Array(1))[0];
+}
+
 /**
  * Gets a random int, r, with the probability P(r) = (base)**r
  * For example, with a probability of 1/2: P(1) = 1/2, P(2) = 1/4, etc.
