@@ -28,8 +28,24 @@ export function randomInt(min = 0, max = 1): number {
 	return Math.round(Math.random() * (max - min) + min);
 }
 
-export function randomUint64(): bigint {
-	return crypto.getRandomValues(new BigUint64Array(1))[0];
+const uint64Limit = 1n << 64n;
+
+/**
+ * Gets a uniformly distributed random uint64 between `min` and `max`, inclusive.
+ */
+export function randomUint64(min = 0n, max = uint64Limit - 1n): bigint {
+	if (min < 0n || max >= uint64Limit || min > max) throw new RangeError(`Invalid uint64 range: [${min}, ${max}]`);
+
+	const range = max - min + 1n;
+	const threshold = uint64Limit - (uint64Limit % range);
+	const buffer = new BigUint64Array(1);
+
+	for (let i = 0; i < 1000; i++) {
+		crypto.getRandomValues(buffer);
+		if (buffer[0] < threshold) return min + (buffer[0] % range);
+	}
+
+	throw new Error('Failed to generate random uint64 after 1000 attempts');
 }
 
 /**
