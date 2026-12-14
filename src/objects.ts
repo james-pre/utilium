@@ -66,6 +66,20 @@ export function isObject(value: unknown): value is object {
 	return Object(value) === value;
 }
 
+/** Whether `value` is an object literal or has a null prototype */
+export function isPlainObject(value: unknown): value is Record<PropertyKey, unknown> {
+	if (!isObject(value)) return false;
+	const prototype = Object.getPrototypeOf(value);
+	return prototype === Object.prototype || prototype === null;
+}
+
+/** Deeply copy plain objects and arrays, sharing every other object */
+export function deepClone<T>(value: T): T {
+	if (Array.isArray(value)) return value.map(deepClone) as T;
+	if (!isPlainObject(value)) return value;
+	return Object.fromEntries(Object.entries(value).map(([key, member]) => [key, deepClone(member)])) as T;
+}
+
 export type DeepAssign<To extends object, From extends object> = {
 	[K in keyof To | keyof From]: K extends keyof To
 		? K extends keyof From
@@ -96,6 +110,7 @@ export function deepAssign<To extends object, From extends object>(
 	from: From,
 	treatArraysAsPrimitives: boolean
 ): DeepAssign<To, From>;
+/** Deeply assign `from` to `to`, merging plain objects and arrays; other objects replace what was there */
 export function deepAssign<To extends object, From extends object>(
 	to: To,
 	from: From,
@@ -119,6 +134,8 @@ export function deepAssign<To extends object, From extends object>(
 		if (
 			(!isObject(to[key]) && Object(value) !== value)
 			|| (options.replaceArrays && (Array.isArray(value) || Array.isArray(to[key])))
+			|| (isObject(value) && !Array.isArray(value) && !isPlainObject(value))
+			|| (isObject(to[key]) && !Array.isArray(to[key]) && !isPlainObject(to[key]) && !isObject(value))
 		) {
 			to[key] = value;
 			continue;
