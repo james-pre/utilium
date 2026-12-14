@@ -1,5 +1,17 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
+globalThis.ErrorEvent ??= class ErrorEvent extends Event {
+	readonly colno!: number;
+	readonly filename!: string;
+	readonly lineno!: number;
+	readonly message!: string;
+	readonly error: unknown;
+	constructor(type: string, init: ErrorEventInit = {}) {
+		super(type, init);
+		Object.assign(this, init);
+	}
+};
+
 /**
  * Runs operations in the order they are added, without waiting for them.
  */
