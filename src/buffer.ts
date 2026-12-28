@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Copyright (c) 2025 James Prevett
-/* oxlint-disable typescript/no-unused-expressions */
+/* oxlint-disable typescript/no-unused-expressions, typescript/no-explicit-any */
 
 /**
  * A generic constructor for an `ArrayBufferView`
  */
 export interface ArrayBufferViewConstructor {
-	readonly prototype: ArrayBufferView<ArrayBufferLike>;
+	readonly prototype: ArrayBufferView;
 	new (length: number): ArrayBufferView<ArrayBuffer>;
 	new (array: ArrayLike<number>): ArrayBufferView<ArrayBuffer>;
 	new <TArrayBuffer extends ArrayBufferLike = ArrayBuffer>(
@@ -277,14 +277,14 @@ export interface TypedArray<
 
 export interface TypedArrayConstructor {
 	readonly prototype: TypedArray<ArrayBufferLike>;
-	new (length: number): TypedArray<ArrayBuffer>;
-	new (array: ArrayLike<number>): TypedArray<ArrayBuffer>;
+	new (length: number): TypedArray;
+	new (array: ArrayLike<number>): TypedArray;
 	new <TArrayBuffer extends ArrayBufferLike = ArrayBuffer>(
 		buffer: TArrayBuffer,
 		byteOffset?: number,
 		length?: number
 	): TypedArray<TArrayBuffer>;
-	new (array: ArrayLike<number> | ArrayBuffer): TypedArray<ArrayBuffer>;
+	new (array: ArrayLike<number> | ArrayBuffer): TypedArray;
 	readonly BYTES_PER_ELEMENT: number;
 }
 

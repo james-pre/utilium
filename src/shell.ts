@@ -100,7 +100,7 @@ export interface ShellContext extends Required<ShellOptions> {
  * and an escape sequence must not be taken for the characters it is made of.
  */
 // oxlint-disable-next-line no-control-regex
-const keyPattern = /\x1b\[[0-?]*[ -\/]*[@-~]|\x1bO[@-~]|[\s\S]/gu;
+const keyPattern = /\x1b\[[0-?]*[ -/]*[@-~]|\x1bO[@-~]|[\s\S]/gu;
 
 async function handleKey($: ShellContext, key: string) {
 	if ($.index == -1) {
