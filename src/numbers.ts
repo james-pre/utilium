@@ -33,6 +33,7 @@ const units = ['', 'K', 'M', 'G', 'T', 'P', 'E'];
 /**
  * Parse a string containing some number of bytes, e.g. `1 GiB` or `99.4kb`.
  * Units are powers of 1024, and a fraction of a byte is rounded down.
+ * @deprecated Use `ByteSize.from` from `@james-pre/byte-size`, where units like `KB` are powers of 1000
  */
 export function parseBytes(input: string): bigint | null {
 	const match = byteSizePattern.exec(input.trim());

@@ -53,6 +53,7 @@ export function dateRange(date: Date): string {
 	return `${date.toLocaleString()} (${relativeToDate(date)})`;
 }
 
+/** @deprecated Use `toLocaleString` on a `ByteSize` from `@james-pre/byte-size` */
 export function bytes(bytes: bigint | number): string {
 	if (typeof bytes == 'number') {
 		bytes = BigInt(bytes);
