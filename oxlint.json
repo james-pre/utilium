@@ -1,0 +1,54 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"categories": {
+		"correctness": "error",
+		"suspicious": "warn"
+	},
+	"options": {
+		"typeAware": true
+	},
+	"rules": {
+		"no-array-constructor": "error",
+		"no-case-declarations": "warn",
+		"no-empty": "warn",
+		"no-fallthrough": "warn",
+		"no-prototype-builtins": "error",
+		"no-regex-spaces": "error",
+		"no-shadow": "off",
+		"no-underscore-dangle": "off",
+		"no-unused-vars": "warn",
+		"no-useless-escape": "warn",
+		"no-var": "error",
+		"prefer-const": "warn",
+		"prefer-rest-params": "warn",
+		"prefer-spread": "warn",
+		"typescript/ban-ts-comment": "error",
+		"typescript/consistent-return": "off",
+		"typescript/consistent-type-assertions": "warn",
+		"typescript/consistent-type-imports": "warn",
+		"typescript/no-empty-object-type": "error",
+		"typescript/no-explicit-any": "warn",
+		"typescript/no-misused-promises": "error",
+		"typescript/no-namespace": "warn",
+		"typescript/no-redundant-type-constituents": "warn",
+		"typescript/no-require-imports": "error",
+		"typescript/no-this-alias": "off",
+		"typescript/no-unsafe-call": "warn",
+		"typescript/no-unsafe-function-type": "warn",
+		"typescript/no-unsafe-type-assertion": "off",
+		"typescript/only-throw-error": "error",
+		"typescript/prefer-promise-reject-errors": "error",
+		"typescript/require-await": "warn",
+		"unicorn/no-array-sort": "off",
+		"unicorn/require-post-message-target-origin": "off"
+	},
+	"overrides": [
+		{
+			"files": ["tests/**/*.ts"],
+			"rules": {
+				"typescript/no-explicit-any": "off",
+				"typescript/no-floating-promises": "off"
+			}
+		}
+	]
+}

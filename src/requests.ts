@@ -7,7 +7,7 @@
 
 import * as cache from './cache.js';
 
-/* eslint-disable @typescript-eslint/only-throw-error */
+/* oxlint-disable typescript/only-throw-error */
 
 /**
  * @internal

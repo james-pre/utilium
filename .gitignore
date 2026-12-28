@@ -3,6 +3,7 @@
 !.github
 !.gitignore
 !.prettierignore
+!.oxlintrc.json
 !.gitattributes
 node_modules
 dist

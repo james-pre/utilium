@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Tuple and array types
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable typescript/no-explicit-any */
 import type { Subtract } from './type-math.js';
 import type { Expand } from './types.js';
 
@@ -124,7 +124,6 @@ export type FlattenArray<A extends unknown[], D = null> = A extends (infer U)[]
 /**
  * Whether T is a tuple
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export type IsTuple<T> = T extends [] ? false : T extends [infer _Head, ...infer _Rest] ? true : false;
 
 /**

@@ -99,7 +99,7 @@ export interface ShellContext extends Required<ShellOptions> {
  * A read can come back with more than one key in it, e.g. when text is pasted,
  * and an escape sequence must not be taken for the characters it is made of.
  */
-// eslint-disable-next-line no-control-regex
+// oxlint-disable-next-line no-control-regex
 const keyPattern = /\x1b\[[0-?]*[ -\/]*[@-~]|\x1bO[@-~]|[\s\S]/gu;
 
 async function handleKey($: ShellContext, key: string) {

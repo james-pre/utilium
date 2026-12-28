@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
-/* eslint-disable @typescript-eslint/no-redundant-type-constituents */
+/* oxlint-disable typescript/no-redundant-type-constituents */
 import type { CoercibleToString } from './string.js';
 import type { Subtract, SubtractBigInt } from './type-math.js';
 import type { ExpandRecursively, Falsy, UnionToTuple } from './types.js';

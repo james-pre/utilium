@@ -84,6 +84,7 @@ export function memoize<T, This extends object>(
 		case 'getter':
 			return get;
 		case 'accessor':
+			// oxlint-disable-next-line typescript/no-misused-spread
 			return { ...value, get };
 	}
 }

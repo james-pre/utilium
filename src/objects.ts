@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Copyright (c) 2025 James Prevett
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable typescript/no-explicit-any */
 
 import type { FilterOut } from './array.js';
 import * as diff from './diff.js';
@@ -414,7 +414,7 @@ export type ExtractProperties<T, P> = {
  * Extract the keys of T which are required
  * @see https://stackoverflow.com/a/55247867/17637456
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line typescript/no-empty-object-type
 export type RequiredKeys<T> = { [K in keyof T]-?: {} extends { [P in K]: T[K] } ? never : K }[keyof T];
 
 /**
